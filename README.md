@@ -48,13 +48,9 @@ Không cần cài đặt thư viện hay chạy bước build.
 
 ## Ảnh chụp màn hình
 
-Thêm ảnh vào `screenshots/dashboard.png` hoặc thay đường dẫn bên dưới bằng vị trí ảnh của bạn:
-
 ![Ảnh chụp giao diện quản lý chi tiêu](./screenshots/dashboard.png)
 
 ## Demo
-
-Sau khi bật GitHub Pages, thay `YOUR_USERNAME` và `YOUR_REPOSITORY` bằng tên tài khoản và repository:
 
 [Mở bản demo](https://phodafan.github.io/FerNote-quan-li-chi-tieu/)
 
