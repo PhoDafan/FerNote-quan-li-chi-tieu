@@ -56,7 +56,7 @@ Thêm ảnh vào `screenshots/dashboard.png` hoặc thay đường dẫn bên d�
 
 Sau khi bật GitHub Pages, thay `YOUR_USERNAME` và `YOUR_REPOSITORY` bằng tên tài khoản và repository:
 
-[Mở bản demo](https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/)
+[Mở bản demo](https://phodafan.github.io/FerNote-quan-li-chi-tieu/)
 
 ## Triển khai bằng GitHub Pages
 
