@@ -58,16 +58,6 @@ Sau khi bật GitHub Pages, thay `YOUR_USERNAME` và `YOUR_REPOSITORY` bằng t�
 
 [Mở bản demo](https://phodafan.github.io/FerNote-quan-li-chi-tieu/)
 
-## Triển khai bằng GitHub Pages
-
-1. Đẩy các tệp dự án lên GitHub; bảo đảm `index.html` nằm ở thư mục gốc của repository.
-2. Mở repository trên GitHub, vào **Settings → Pages**.
-3. Trong **Build and deployment**, chọn **Deploy from a branch**.
-4. Chọn nhánh `main` và thư mục `/(root)`, rồi nhấn **Save**.
-5. Đợi GitHub Pages hoàn tất triển khai. Đường dẫn thường có dạng `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`; GitHub cũng hiển thị URL thực tế tại trang Pages.
-
-Nếu repository dùng tên `YOUR_USERNAME.github.io`, trang thường được triển khai tại `https://phodafan.github.io/FerNote-quan-li-chi-tieu/`.
-
 ## Gợi ý phần About
 
 **Mô tả một dòng:** Ứng dụng quản lý thu chi cá nhân, ngân sách theo tháng và biểu đồ chi tiêu — lưu dữ liệu ngay trên trình duyệt.
