@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Quản lý chi tiêu cá nhân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Trang chủ">
+        <span class="brand-mark" aria-hidden="true">₫</span>
+        <span>Fer<span class="brand-accent">Note</span></span>
+      </a>
+      <div class="topbar-caption">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Dữ liệu được lưu trên thiết bị của bạn</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">TỔNG QUAN TÀI CHÍNH</p>
+          <h1 id="page-title">Quản lý chi tiêu</h1>
+          <p class="page-subtitle">Theo dõi dòng tiền của bạn, đơn giản mỗi ngày.</p>
+        </div>
+        <div class="today-chip">
+          <span class="calendar-icon" aria-hidden="true">▦</span>
+          <span id="today-label"></span>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Tổng quan thu chi">
+        <article class="summary-card balance-card">
+          <div class="summary-topline">
+            <span class="summary-label">Số dư hiện tại</span>
+            <span class="summary-icon balance-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="summary-amount" id="balance-total">0 ₫</p>
+          <span class="summary-note">Thu nhập trừ chi tiêu</span>
+        </article>
+        <article class="summary-card">
+          <div class="summary-topline">
+            <span class="summary-label">Tổng thu</span>
+            <span class="summary-icon income-icon" aria-hidden="true">↓</span>
+          </div>
+          <p class="summary-amount income-text" id="income-total">0 ₫</p>
+          <span class="summary-note">Tổng các khoản thu</span>
+        </article>
+        <article class="summary-card">
+          <div class="summary-topline">
+            <span class="summary-label">Tổng chi</span>
+            <span class="summary-icon expense-icon" aria-hidden="true">↑</span>
+          </div>
+          <p class="summary-amount expense-text" id="expense-total">0 ₫</p>
+          <span class="summary-note">Tổng các khoản chi</span>
+        </article>
+      </section>
+
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="transactions-heading chart-heading">
+          <div>
+            <p class="eyebrow">PHÂN TÍCH CHI TIÊU</p>
+            <h2 id="chart-title">Chi tiêu theo danh mục</h2>
+          </div>
+          <div class="month-control">
+            <label for="chart-month">Tháng</label>
+            <input id="chart-month" type="month">
+            <button class="button button-quiet button-export" id="export-csv" type="button">Xuất CSV</button>
+          </div>
+        </div>
+        <p class="export-status" id="export-status" role="status" hidden></p>
+        <div class="budget-area">
+          <div class="budget-summary" id="budget-summary" hidden>
+            <div class="budget-summary-heading">
+              <div>
+                <p class="eyebrow budget-eyebrow">NGÂN SÁCH THÁNG</p>
+                <p class="budget-spending"><strong id="budget-spent">0 ₫</strong><span> / </span><span id="budget-amount-label">0 ₫</span></p>
+              </div>
+              <button class="budget-edit-button" id="edit-budget" type="button">Chỉnh sửa</button>
+            </div>
+            <div class="budget-progress-labels">
+              <span>Đã sử dụng</span>
+              <strong id="budget-percent">0%</strong>
+            </div>
+            <div class="budget-progress-track" id="budget-progress" role="progressbar" aria-label="Tiến độ sử dụng ngân sách" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="budget-progress-fill" id="budget-progress-fill"></div>
+            </div>
+            <div class="budget-details">
+              <p class="budget-status" id="budget-status" role="status"></p>
+              <p class="budget-remaining"><span id="budget-remaining-label">Còn lại</span> <strong id="budget-remaining">0 ₫</strong></p>
+            </div>
+          </div>
+          <div class="budget-unset" id="budget-unset">
+            <span>Chưa đặt ngân sách cho tháng này.</span>
+            <button class="button button-primary" id="show-budget-form" type="button">Đặt ngân sách</button>
+          </div>
+          <form class="budget-form" id="budget-form" novalidate hidden>
+            <div class="budget-input-group">
+              <label for="budget-amount">Số tiền ngân sách</label>
+              <div class="budget-input-wrap">
+                <input id="budget-amount" type="number" min="0" step="1" inputmode="numeric" placeholder="Nhập số tiền" required>
+                <span>VND</span>
+              </div>
+            </div>
+            <div class="budget-form-actions">
+              <button class="button button-primary" type="submit">Lưu ngân sách</button>
+              <button class="button button-quiet" id="cancel-budget-form" type="button">Hủy</button>
+            </div>
+          </form>
+          <p class="budget-error" id="budget-error" role="alert" hidden></p>
+        </div>
+        <div class="chart-container" id="chart-container">
+          <canvas id="expense-chart" role="img" aria-label="Biểu đồ tròn tổng chi theo danh mục"></canvas>
+        </div>
+        <p class="chart-empty" id="chart-empty" role="status" hidden>Chưa có chi tiêu trong tháng này</p>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">GHI CHÉP</p>
+              <h2 id="form-title">Thêm giao dịch</h2>
+            </div>
+            <span class="panel-heading-icon" aria-hidden="true">＋</span>
+          </div>
+
+          <div class="type-switch" role="group" aria-label="Loại giao dịch">
+            <button class="type-button active" type="button" data-type="expense" aria-pressed="true">Khoản chi</button>
+            <button class="type-button" type="button" data-type="income" aria-pressed="false">Khoản thu</button>
+          </div>
+
+          <form id="transaction-form">
+            <div class="field-group">
+              <label for="amount">Số tiền</label>
+              <div class="amount-input-wrap">
+                <input id="amount" name="amount" type="number" min="1" step="1" placeholder="0" required>
+                <span>VND</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="category">Danh mục</label>
+                <select id="category" name="category" required></select>
+              </div>
+              <div class="field-group">
+                <label for="date">Ngày</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="note">Ghi chú <span class="optional">(không bắt buộc)</span></label>
+              <input id="note" name="note" type="text" maxlength="120" placeholder="Ví dụ: Cà phê cuối tuần">
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="button button-primary" id="submit-button" type="submit">
+                <span aria-hidden="true">＋</span> Thêm giao dịch
+              </button>
+              <button class="button button-quiet" id="cancel-edit" type="button" hidden>Hủy sửa</button>
+            </div>
+          </form>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Thông tin của bạn chỉ lưu trên trình duyệt này.</p>
+        </section>
+
+        <section class="panel transactions-panel" aria-labelledby="transactions-title">
+          <div class="transactions-heading">
+            <div>
+              <p class="eyebrow">SỔ GIAO DỊCH</p>
+              <h2 id="transactions-title">Giao dịch gần đây</h2>
+            </div>
+            <span class="transaction-count" id="transaction-count">0 giao dịch</span>
+          </div>
+          <div class="transaction-list" id="transaction-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">FerNote <span>·</span> Quản lý tài chính theo cách của bạn</footer>
+  </div>
+</body>
+</html>
