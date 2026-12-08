@@ -25,7 +25,7 @@
 ## Cấu trúc thư mục
 
 ```text
-quan-li-chi-tieu/
+FerNote-quan-li-chi-tieu/
 ├── index.html
 ├── styles.css
 ├── app.js
