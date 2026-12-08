@@ -66,7 +66,7 @@ Sau khi bật GitHub Pages, thay `YOUR_USERNAME` và `YOUR_REPOSITORY` bằng t�
 4. Chọn nhánh `main` và thư mục `/(root)`, rồi nhấn **Save**.
 5. Đợi GitHub Pages hoàn tất triển khai. Đường dẫn thường có dạng `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`; GitHub cũng hiển thị URL thực tế tại trang Pages.
 
-Nếu repository dùng tên `YOUR_USERNAME.github.io`, trang thường được triển khai tại `https://YOUR_USERNAME.github.io/`.
+Nếu repository dùng tên `YOUR_USERNAME.github.io`, trang thường được triển khai tại `https://phodafan.github.io/FerNote-quan-li-chi-tieu/`.
 
 ## Gợi ý phần About
 
