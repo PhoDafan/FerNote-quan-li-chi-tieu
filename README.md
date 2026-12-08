@@ -1,6 +1,10 @@
 # Quản lý chi tiêu cá nhân
 
+[Mở bản demo](https://phodafan.github.io/FerNote-quan-li-chi-tieu/)
+
 Ứng dụng web nhỏ giúp ghi chép thu chi, theo dõi ngân sách theo tháng và xem tình hình chi tiêu trực quan. Dữ liệu được lưu ngay trên trình duyệt bằng `localStorage`, không cần tài khoản hay máy chủ.
+
+![Ảnh chụp giao diện quản lý chi tiêu](./screenshots/dashboard.png)
 
 ## Tính năng
 
@@ -45,17 +49,3 @@ Không cần cài đặt thư viện hay chạy bước build.
    Sau đó mở <http://localhost:8000>.
 
 Ứng dụng cần kết nối Internet để tải Chart.js và phông chữ từ CDN. Dữ liệu `localStorage` chỉ có trên trình duyệt và thiết bị đang sử dụng, không tự đồng bộ giữa các thiết bị.
-
-## Ảnh chụp màn hình
-
-![Ảnh chụp giao diện quản lý chi tiêu](./screenshots/dashboard.png)
-
-## Demo
-
-[Mở bản demo](https://phodafan.github.io/FerNote-quan-li-chi-tieu/)
-
-## Gợi ý phần About
-
-**Mô tả một dòng:** Ứng dụng quản lý thu chi cá nhân, ngân sách theo tháng và biểu đồ chi tiêu — lưu dữ liệu ngay trên trình duyệt.
-
-**Topics:** `personal-finance` · `expense-tracker` · `budget` · `javascript` · `html` · `css` · `chartjs` · `github-pages` · `localstorage`
